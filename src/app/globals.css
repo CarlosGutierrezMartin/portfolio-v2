@@ -482,8 +482,8 @@
   box-shadow: 0 0 5px rgb(255 255 255 / 0.6);
 }
 .kb-key[aria-current] {
-  background: #202024;
-  border-color: #3a3a40;
+  background: #26262b;
+  border-color: #4a4a52;
 }
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
