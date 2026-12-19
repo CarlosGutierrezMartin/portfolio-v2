@@ -1,0 +1,37 @@
+---
+title: "Referer"
+summary: "Fuentes enlazadas al segundo exacto de cada vídeo de YouTube."
+order: 3
+year: 2026
+role: "Full-stack · En solitario"
+category: product
+featured: true
+status: in-progress
+prototype: referer
+impact: "Las fuentes se iluminan cuando el vídeo llega al momento citado."
+demo: "https://referer-murex.vercel.app"
+tags: [Next.js, TypeScript, Supabase, Extensión de Chrome, YouTube Data API]
+kicker: "Producto · Full-stack"
+cover:
+  src: "/projects/referer/app.png"
+  alt: "Portada de la web de Referer."
+  width: 1440
+  height: 900
+measure:
+  text: "Demo"
+  context: "web y extensión de Chrome"
+---
+
+## Qué es
+Una web y una extensión de Chrome para que los creadores vinculen cada afirmación de un vídeo a su fuente, en el segundo exacto en que la dicen. El espectador las ve sincronizadas, sobre YouTube o en una página pública del vídeo.
+
+## Cómo funciona
+- El creador importa el vídeo con su URL y añade fuentes a cada marca de tiempo.
+- Verifica su canal con Google, así sus fuentes se distinguen de las que aportan otras personas.
+- Exporta las fuentes con marcas de tiempo a la descripción de YouTube.
+
+## Stack
+Next.js, TypeScript, Supabase (autenticación con Google, PostgreSQL y una edge function), API de YouTube y una extensión de Chrome (Manifest V3).
+
+## Estado
+En construcción.

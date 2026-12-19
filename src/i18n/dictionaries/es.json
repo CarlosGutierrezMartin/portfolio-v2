@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "title": "Carlos Gutiérrez Martín",
+    "description": "Applied AI & Data Engineer en Madrid: visión médica, RAG con citas y herramientas para agentes, con sus cifras y su código."
+  },
+  "nav": {
+    "label": "Secciones",
+    "home": "Inicio",
+    "work": "Trabajo",
+    "journey": "Trayectoria",
+    "education": "Formación",
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "skip": "Saltar al contenido",
+    "language": "Idioma",
+    "switchTo": "Read in English",
+    "switchCode": "EN"
+  },
+  "profile": {
+    "headline": "Applied AI & Data Engineer",
+    "base": "Madrid",
+    "focus": "Visión médica, RAG con citas y herramientas para agentes.",
+    "rows": {
+      "profile": "Perfil",
+      "base": "Base",
+      "focus": "Enfoque",
+      "contact": "Contacto"
+    }
+  },
+  "hero": {
+    "titleA": "IA y datos",
+    "titleB": "que se pueden medir.",
+    "body": "Modelos, pipelines y productos con IA, de la idea a la entrega. Donde hay cifras, van con su intervalo de confianza.",
+    "cta": "Ver el trabajo"
+  },
+  "bench": {
+    "title": "Banco de pruebas",
+    "subtitle": "IC 95 %"
+  },
+  "work": {
+    "title": "Trabajo seleccionado",
+    "measure": "Medida",
+    "year": "Año",
+    "inProgress": "En construcción",
+    "open": "Ver el caso"
+  },
+  "journey": {
+    "title": "Trayectoria",
+    "present": "actualidad"
+  },
+  "education": {
+    "title": "Formación",
+    "inProgress": "En curso"
+  },
+  "about": {
+    "title": "Sobre mí",
+    "lead": "Construyo soluciones de datos e IA de principio a fin: automatización de pipelines, BI, modelos de deep learning y flujos con agentes. Hoy, en Bluetab, an IBM Company; antes, automatización de pruebas en NTT DATA.",
+    "lenses": ["Datos", "IA", "Calidad"],
+    "lensBody": [
+      "ETL, modelos de datos y reporting en GCP.",
+      "Agentes con LangGraph y LangChain; deep learning con TensorFlow.",
+      "Pruebas automatizadas con BDD, Selenium y Appium."
+    ]
+  },
+  "contact": {
+    "title": "Hablemos.",
+    "body": "Datos, IA o producto: escríbeme.",
+    "email": "Correo",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "case": {
+    "back": "Todo el trabajo",
+    "summary": "Qué es",
+    "role": "Rol",
+    "year": "Año",
+    "stack": "Stack",
+    "status": "Estado",
+    "links": "Enlaces",
+    "shipped": "Terminado",
+    "inProgress": "En construcción",
+    "demo": "Abrir la web",
+    "bench": "Banco de pruebas",
+    "source": "Fuente",
+    "tryIt": "Pruébalo",
+    "story": "El caso",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "fundus": "Caso de Test400 en caracteres: el disco en blanco y la copa en naranja, según la segmentación del modelo. vCDR predicho 0,627; real 0,628.",
+    "mockNote": "Contenido provisional."
+  },
+  "keyboard": {
+    "label": "Teclado: atajos del portfolio",
+    "open": "Mostrar el teclado",
+    "screen": "Pantalla del teclado",
+    "hintHome": "1–5 secciones",
+    "hintCase": "← → otros casos",
+    "prev": "Caso anterior",
+    "next": "Caso siguiente"
+  },
+  "intro": {
+    "label": "Carlos Gutiérrez Martín · portfolio",
+    "loading": "cargando",
+    "ready": "listo",
+    "projects": "proyectos",
+    "jobs": "experiencias",
+    "skip": "Cualquier tecla para saltar"
+  },
+  "footer": {
+    "rights": "Carlos Gutiérrez Martín",
+    "made": "Hecho con Next.js, Switzer y Geist Mono."
+  },
+  "notFound": {
+    "title": "Aquí no hay nada.",
+    "back": "Volver al inicio"
+  }
+}

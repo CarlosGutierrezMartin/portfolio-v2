@@ -1,0 +1,58 @@
+---
+title: "COA Evidence Atlas"
+summary: "Base de conocimiento con citas sobre los resultados que reportan las pacientes en los ensayos de cáncer de mama."
+order: 2
+year: 2026
+role: "Datos e IA · En solitario"
+category: data
+featured: true
+status: in-progress
+impact: "1.573 ensayos de fase 3 y 10.781 resultados registrados, vinculados a sus instrumentos con un recall de 0,895."
+links:
+  - label: "GitHub"
+    url: "https://github.com/CarlosGutierrezMartin/COA"
+tags: [Python, PostgreSQL, pgvector, RAG, ClinicalTrials.gov]
+kicker: "Datos · RAG"
+glance: "1.573 ensayos · 10.781 resultados"
+measure:
+  label: "Recall"
+  value: 0.895
+  digits: 3
+  context: "IC 95 % 0,853–0,919"
+  scale: { min: 0.8, max: 1, ticks: [0.8, 0.9, 1] }
+  ci: [0.853, 0.919]
+  note: "Muestra estratificada de 160 · IC 95 % 0,853–0,919"
+  hero: true
+bench:
+  note: "Muestra estratificada de 160 resultados registrados; las preguntas de evaluación se escribieron antes de indexar."
+  tiles:
+    - label: "Recall resultado → instrumento"
+      value: 0.895
+      detail: "IC 95 % 0,853–0,919"
+      scale: { min: 0.8, max: 1 }
+      ci: [0.853, 0.919]
+    - label: "Vínculos erróneos"
+      text: "0 de 40"
+      detail: "entre los vínculos resueltos de la muestra"
+    - label: "Ensayos de fase 3"
+      text: "1.573"
+      detail: "de ClinicalTrials.gov, con ingesta semanal"
+    - label: "Resultados registrados"
+      text: "10.781"
+      detail: "vinculados a su instrumento con método y confianza"
+---
+
+## Qué es
+Elegir qué resultados reportados por la paciente medir en un ensayo, y con qué cuestionarios, obliga a cruzar guías regulatorias, registros de ensayos e informes. COA Evidence Atlas lo reúne solo con fuentes públicas y responde en lenguaje natural: cada afirmación enlaza al pasaje exacto que la respalda, y dice cuándo no hay evidencia.
+
+## Cómo funciona
+- Ingesta de las guías de la FDA y la EMA: descarga, parseo, embeddings con bge-m3 en local y carga en PostgreSQL.
+- Búsqueda híbrida (texto completo y vectores fusionados con RRF) y un reranker.
+- Ingesta semanal de ClinicalTrials.gov y resolución de cada resultado registrado al instrumento que usa, con método y confianza. Lo dudoso pasa a revisión humana.
+- Los instrumentos con licencia solo se guardan como metadatos: nunca se indexan sus ítems.
+
+## Medido
+Sobre una muestra estratificada de 160 resultados: recall de 0,895 (IC 95 %: 0,853–0,919) y ningún vínculo erróneo entre los 40 vínculos resueltos de la muestra. Las preguntas de evaluación se escribieron antes de indexar.
+
+## Estado
+En construcción. Proyecto personal, sin relación con ninguna empresa; mapea evidencia y no da consejo clínico.

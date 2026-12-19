@@ -1,0 +1,825 @@
+@import "tailwindcss";
+
+/* A mouse or trackpad: the keyboard can hide until the pointer comes close. */
+@custom-variant mouse (@media (hover: hover) and (pointer: fine));
+
+/*
+ * Design tokens: "Banco". Graphite panels on a darker frame, one international orange.
+ * Everything sits in its own panel with the same gap around it; nothing is drawn on top of
+ * anything else. Brief: DESIGN.md.
+ */
+
+:root {
+  /* Raw palette (prototypes read some of these directly) */
+  --ink-950: #0a0a0b;
+  --ink-900: #111113;
+  --ink-800: #19191c;
+  --ink-700: #2a2a2f;
+  --paper-50: #ededea;
+  --paper-300: #a9a9a4;
+  --paper-500: #74746f;
+  --signal-300: #ff9b78;
+  --signal-500: #ff6a3d;
+  --signal-700: #d9461a;
+  --cat-ai: #9fb0d6;
+  --cat-product: #ff6a3d;
+
+  /* Roles */
+  --frame: #070708;
+  --canvas: #0a0a0b;
+  --surface: #111113;
+  --raised: #18181b;
+  --line: #24242a;
+  --fg: #ededea;
+  --fg-muted: #93939a;
+  --fg-dim: #5c5c63;
+  --signal: #ff6a3d;
+  --on-signal: #0a0a0b;
+  --ok: #7ed9a2;
+  --warn: #f2c46d;
+
+  /* Layout */
+  --gap: 8px;
+  --pad: clamp(20px, 2.4vw, 36px);
+  --band: 72px;
+
+  --r-key: 6px;
+  --r-window: 10px;
+  --r-panel: 14px;
+
+  color-scheme: dark;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gap: 10px;
+  }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  :root {
+    /* Only the keyboard's tab rests in this band. */
+    --band: 22px;
+  }
+}
+
+@theme inline {
+  --color-frame: var(--frame);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-dim: var(--fg-dim);
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-cat-ai: var(--cat-ai);
+  --color-cat-product: var(--cat-product);
+
+  --font-display: var(--font-switzer);
+  --font-sans: var(--font-switzer);
+  --font-mono: var(--font-geist-mono);
+
+  --radius-key: var(--r-key);
+  --radius-window: var(--r-window);
+  --radius-panel: var(--r-panel);
+}
+
+@theme static {
+  --radius-pill: 999px;
+  --ease-signal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-press: cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+:root {
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+}
+
+.font-display {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+@layer base {
+  html {
+    background: var(--frame);
+    color: var(--fg);
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--gap);
+  }
+  ::selection {
+    background: var(--signal);
+    color: var(--on-signal);
+  }
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@layer components {
+  /* The page: a fixed column on the left and the panels on the right, all with the same gap. */
+  .shell {
+    display: grid;
+    gap: var(--gap);
+    padding: var(--gap) var(--gap) calc(var(--gap) + var(--band));
+    min-height: 100dvh;
+  }
+  @media (min-width: 1024px) {
+    .shell {
+      grid-template-columns: minmax(360px, 33%) minmax(0, 1fr);
+      align-items: start;
+    }
+    .shell-aside {
+      position: sticky;
+      top: var(--gap);
+      height: calc(100dvh - 2 * var(--gap) - var(--band));
+    }
+  }
+  .shell-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    min-width: 0;
+  }
+
+  .panel {
+    position: relative;
+    border-radius: var(--r-panel);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  /* Key and value rows with a hairline, as in a spec sheet. */
+  .spec {
+    display: grid;
+    grid-template-columns: minmax(84px, 34%) 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  .spec > dt {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .spec > dd {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  /* A meter on the real scale: track, value, 95 % interval and ticks. */
+  .meter {
+    position: relative;
+    height: 30px;
+  }
+  .meter-track {
+    position: absolute;
+    inset: 9px 0 auto;
+    height: 2px;
+    background: var(--line);
+  }
+  .meter-fill {
+    position: absolute;
+    left: 0;
+    top: 9px;
+    height: 2px;
+    background: var(--fg);
+  }
+  .meter-ci {
+    position: absolute;
+    top: 5px;
+    height: 10px;
+    background: color-mix(in oklab, var(--signal) 24%, transparent);
+    border-inline: 1px solid var(--signal);
+  }
+  .meter-mark {
+    position: absolute;
+    top: 3px;
+    width: 2px;
+    height: 14px;
+    background: var(--signal);
+    translate: -1px 0;
+  }
+  .meter-tick {
+    position: absolute;
+    top: 18px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 12px;
+    color: var(--fg-muted);
+    translate: -50% 0;
+  }
+  .meter-tick:first-of-type {
+    translate: 0 0;
+  }
+  .meter-tick:last-of-type {
+    translate: -100% 0;
+  }
+
+  /* Project cards: the visual on top, the facts below. On hover the strip turns orange and the
+     screenshot gets its colour back. */
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+  .card-visual {
+    position: relative;
+    margin: var(--gap) var(--gap) 0;
+    border-radius: calc(var(--r-panel) - 4px);
+    background: var(--canvas);
+    overflow: hidden;
+  }
+  /* Screenshots wait in greyscale where there is a pointer to bring the colour back. */
+  @media (hover: hover) {
+    .card-visual img {
+      filter: grayscale(1) contrast(1.05) brightness(0.85);
+      transition: filter var(--duration-base) var(--ease-signal);
+    }
+  }
+  .card-strip {
+    margin: var(--gap);
+    padding: 16px 18px;
+    border-radius: calc(var(--r-panel) - 4px);
+    transition:
+      background-color var(--duration-fast) var(--ease-press),
+      color var(--duration-fast) var(--ease-press);
+  }
+  .card-strip .muted {
+    color: var(--fg-muted);
+    transition: color var(--duration-fast) var(--ease-press);
+  }
+  .card:hover .card-visual img,
+  .card:focus-visible .card-visual img {
+    filter: none;
+  }
+  .card:hover .card-strip,
+  .card:focus-visible .card-strip {
+    background: var(--signal);
+    color: var(--on-signal);
+  }
+  .card:hover .card-strip .muted,
+  .card:focus-visible .card-strip .muted {
+    color: color-mix(in oklab, var(--on-signal) 72%, var(--signal));
+  }
+  .card:focus-visible {
+    outline: none;
+  }
+  .panel:has(.card:focus-visible) {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+  /* A field of dots for panels with no picture yet. */
+  .dots {
+    background-image: radial-gradient(circle at center, var(--line) 1px, transparent 1.5px);
+    background-size: 14px 14px;
+    background-position: center;
+  }
+
+  /* Rows that turn orange on hover: contact links, previous and next. */
+  .hover-row {
+    transition:
+      background-color var(--duration-fast) var(--ease-press),
+      color var(--duration-fast) var(--ease-press);
+  }
+  .hover-row:hover,
+  .hover-row:focus-visible {
+    background: var(--signal);
+    color: var(--on-signal);
+  }
+  .hover-row:hover .muted,
+  .hover-row:focus-visible .muted {
+    color: color-mix(in oklab, var(--on-signal) 72%, var(--signal));
+  }
+
+  /* Long text of a case study. */
+  .prose {
+    max-width: 68ch;
+  }
+  .prose h2 {
+    margin-top: 2.25rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+  .prose h2:first-child {
+    margin-top: 0;
+  }
+  .prose p,
+  .prose li {
+    margin-top: 0.6rem;
+    font-size: 16px;
+    line-height: 1.7;
+    color: color-mix(in oklab, var(--fg) 82%, var(--surface));
+  }
+  .prose ul {
+    list-style: disc;
+    padding-left: 1.2rem;
+  }
+  .prose li::marker {
+    color: var(--fg-dim);
+  }
+  .case-figure {
+    margin-top: 1.5rem;
+  }
+  .case-figure img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-window);
+  }
+  .case-figure[data-narrow] {
+    max-width: 32rem;
+  }
+  .case-figure figcaption {
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--fg-muted);
+  }
+
+  .ascii {
+    font-family: var(--font-mono);
+    white-space: pre;
+    color: var(--fg-dim);
+  }
+  .ascii .d {
+    color: var(--fg);
+  }
+  .ascii .c {
+    color: var(--signal);
+  }
+}
+
+/*
+ * The keyboard. With a mouse on a large screen it rests below the edge, with only its tab in the
+ * bottom band, and rises when the pointer comes close, a key is pressed or a key gets focus.
+ * On touch screens it is a tab bar with the five section keys.
+ */
+.kb-band {
+  position: fixed;
+  inset: auto 0 0;
+  height: var(--band);
+  background: var(--frame);
+  z-index: 30;
+}
+.kb {
+  position: fixed;
+  z-index: 40;
+  inset: auto var(--gap) var(--gap);
+}
+.kb-deck {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #151518, #0e0e10);
+  border: 1px solid var(--line);
+}
+.kb-keys {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+}
+.kb-screen,
+.kb-sep,
+.kb-tab,
+.kb-key[data-desk] {
+  display: none;
+}
+.kb-key {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 46px;
+  padding: 6px 5px;
+  border-radius: var(--r-key);
+  background: #1a1a1d;
+  border: 1px solid #2a2a30;
+  box-shadow:
+    0 3px 0 #050506,
+    inset 0 1px 0 rgb(255 255 255 / 0.06);
+  color: var(--fg);
+  text-decoration: none;
+  transition:
+    transform var(--duration-fast) var(--ease-press),
+    box-shadow var(--duration-fast) var(--ease-press),
+    background-color var(--duration-fast) var(--ease-press);
+}
+.kb-key:active,
+.kb-key[data-pressed] {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #050506;
+}
+.kb-key[aria-disabled="true"] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.kb-legend {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 12px;
+  color: var(--fg-muted);
+}
+.kb-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.kb-led {
+  display: none;
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #2e2e33;
+}
+.kb-key[aria-current] .kb-led {
+  background: var(--fg);
+  box-shadow: 0 0 5px rgb(255 255 255 / 0.6);
+}
+.kb-key[aria-current] {
+  background: #202024;
+  border-color: #3a3a40;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .kb {
+    left: 50%;
+    right: auto;
+    bottom: 0;
+    padding: 18px 18px 14px;
+    translate: -50% calc(100% - var(--band) + 2px);
+    transition: translate 420ms var(--ease-signal);
+  }
+  .kb:hover,
+  .kb:focus-within,
+  .kb[data-raised] {
+    translate: -50% 0;
+  }
+  .kb-tab {
+    display: block;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    translate: -50% 0;
+    width: 52px;
+    height: 12px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .kb-tab::before {
+    content: "";
+    position: absolute;
+    inset: 4px 0;
+    border-radius: 4px;
+    background: #3a3a40;
+  }
+  .kb-deck {
+    gap: 10px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+    transition: box-shadow 420ms var(--ease-signal);
+  }
+  .kb:hover .kb-deck,
+  .kb:focus-within .kb-deck,
+  .kb[data-raised] .kb-deck {
+    box-shadow:
+      0 -10px 40px -10px rgb(0 0 0 / 0.6),
+      inset 0 1px 0 rgb(255 255 255 / 0.05);
+  }
+  .kb-screen {
+    display: block;
+    width: 200px;
+    height: 50px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    background: #060607;
+    border: 1px solid #1c1c20;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--fg-muted);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .kb-keys {
+    flex: none;
+    align-items: center;
+  }
+  .kb-key {
+    flex: none;
+    width: 96px;
+    height: 52px;
+    padding: 6px 9px;
+  }
+  .kb-key[data-desk] {
+    display: flex;
+  }
+  .kb-led {
+    display: block;
+  }
+  .kb-key[data-size="s"] {
+    width: 48px;
+  }
+  .kb-name {
+    font-size: 12px;
+  }
+  .kb-key[data-size="s"] .kb-name {
+    justify-content: center;
+    font-size: 14px;
+  }
+  .kb-key[data-size="m"] {
+    width: 62px;
+  }
+  .kb-key:hover {
+    background: #1f1f23;
+  }
+  .kb-sep {
+    display: block;
+    width: 1px;
+    height: 36px;
+    background: var(--line);
+  }
+}
+
+/*
+ * The first visit to the home page opens on a desk: a short ASCII load on the monitor, then the
+ * camera moves into the screen and the screen is the page. The head script decides whether it
+ * plays (home page, large screen, first time in this tab, no reduced motion) before anything is
+ * painted; Intro.tsx drives it and takes it away.
+ */
+.intro-scene {
+  display: none;
+}
+html.intro {
+  overflow: hidden;
+}
+html.intro body {
+  overflow: hidden;
+}
+html.intro #site {
+  transform: translate(var(--intro-x), var(--intro-y)) scale(var(--intro-s));
+  transform-origin: 0 0;
+  will-change: transform;
+  height: 100dvh;
+  overflow: hidden;
+}
+html.intro .kb,
+html.intro .kb-band {
+  opacity: 0;
+}
+html.intro .intro-scene {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+}
+.intro-world {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  --sx: var(--intro-x);
+  --sy: var(--intro-y);
+  --sw: calc(100vw * var(--intro-s));
+  --sh: calc(100vh * var(--intro-s));
+}
+.intro-hole {
+  position: absolute;
+  left: var(--sx);
+  top: var(--sy);
+  width: var(--sw);
+  height: var(--sh);
+  box-shadow: 0 0 0 200vmax #121214;
+}
+.intro-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--sx) - 10px);
+  background: radial-gradient(30vw 46vh at 8vw 84vh, rgb(255 120 60 / 0.16), transparent 70%);
+}
+.intro-bezel {
+  position: absolute;
+  left: calc(var(--sx) - 10px);
+  top: calc(var(--sy) - 10px);
+  width: calc(var(--sw) + 20px);
+  height: calc(var(--sh) + 20px);
+  border: 10px solid #050506;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px #2a2a2e,
+    0 40px 80px -20px rgb(0 0 0 / 0.9);
+}
+.intro-neck {
+  position: absolute;
+  left: calc(var(--sx) + var(--sw) / 2 - 44px);
+  top: calc(var(--sy) + var(--sh) + 10px);
+  width: 88px;
+  height: 9vh;
+  background: linear-gradient(90deg, #6f6f75, #b9b9be 45%, #85858b);
+  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+}
+.intro-desk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--sy) + var(--sh) + 10px + 9vh);
+  bottom: 0;
+  background: linear-gradient(#26221f, #171513 40%, #100f0e);
+  box-shadow: 0 -1px 0 #3a3530;
+}
+.intro-desk::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14vh;
+  background: radial-gradient(40vw 14vh at 16vw 0, rgb(255 130 70 / 0.16), transparent 70%);
+}
+.intro-base {
+  position: absolute;
+  left: calc(var(--sx) + var(--sw) / 2 - 110px);
+  top: calc(var(--sy) + var(--sh) + 10px + 9vh - 14px);
+  width: 220px;
+  height: 22px;
+  border-radius: 4px 4px 10px 10px;
+  background: linear-gradient(#bdbdc2, #808086);
+  box-shadow: 0 10px 20px rgb(0 0 0 / 0.6);
+}
+.intro-lamp {
+  position: absolute;
+  left: -4vw;
+  bottom: -10vh;
+  width: 23vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 30%, #fffaf0, #f0e6d6 45%, #cfc4b2 70%);
+  overflow: hidden;
+  box-shadow: 0 0 120px 30px rgb(255 140 70 / 0.12);
+}
+.intro-lamp::after {
+  content: "";
+  position: absolute;
+  inset: 56% 0 0;
+  background: linear-gradient(var(--signal-500), var(--signal-700));
+}
+.intro-keys {
+  position: absolute;
+  left: calc(var(--sx) + var(--sw) / 2 - 17vw);
+  top: calc(var(--sy) + var(--sh) + 10px + 9vh + 5vh);
+  width: 34vw;
+  height: 12vh;
+  transform: perspective(600px) rotateX(48deg);
+  transform-origin: top;
+  border-radius: 10px;
+  background: #1c1c1f;
+  border: 1px solid #303035;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 4px;
+}
+.intro-keys i {
+  background: #2a2a2f;
+  border-radius: 3px;
+  box-shadow: 0 2px 0 #0b0b0c;
+}
+.intro-mouse {
+  position: absolute;
+  left: calc(var(--sx) + var(--sw) / 2 + 20vw);
+  top: calc(var(--sy) + var(--sh) + 10px + 9vh + 7vh);
+  width: 3.6vw;
+  aspect-ratio: 2 / 3;
+  border-radius: 999px;
+  background: #d6d6da;
+  transform: perspective(600px) rotateX(48deg);
+  box-shadow: 0 10px 18px rgb(0 0 0 / 0.6);
+}
+.intro-mug {
+  position: absolute;
+  right: 12vw;
+  top: calc(var(--sy) + var(--sh) + 10px + 9vh - 9vh);
+  width: 5.6vw;
+  height: 11vh;
+  border-radius: 6px 6px 18px 18px;
+  background: linear-gradient(90deg, #1b1b1d, #2b2b2f 50%, #18181a);
+  border: 1px solid #333;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: 1vw;
+  color: var(--signal);
+}
+.intro-screen {
+  position: absolute;
+  left: var(--sx);
+  top: var(--sy);
+  width: var(--sw);
+  height: var(--sh);
+  background: var(--canvas);
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+}
+.intro-screen .label {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.intro-screen .status {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  font-size: 10px;
+}
+.intro-screen .count {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  font-size: 10px;
+  color: var(--fg);
+}
+.intro-screen .bar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 34px;
+  height: 1px;
+  background: var(--line);
+}
+.intro-screen .bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: var(--fg);
+}
+.intro-ascii {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 7px;
+  line-height: 7px;
+  white-space: pre;
+  color: var(--fg);
+}
+.intro-ascii b {
+  font-weight: 400;
+  color: var(--signal);
+}
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90vw 90vh at 50% 40%, transparent 50%, rgb(0 0 0 / 0.55));
+}

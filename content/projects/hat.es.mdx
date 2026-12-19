@@ -1,0 +1,33 @@
+---
+title: "HAT"
+summary: "Observador local y open source de lo que hacen Claude Code y Codex."
+order: 5
+year: 2026
+role: "Open source · En solitario"
+category: ai
+featured: false
+status: in-progress
+impact: "Responde con pruebas si tu harness de agentes está mejorando."
+links:
+  - label: "GitHub"
+    url: "https://github.com/CarlosGutierrezMartin/HAT"
+tags: [Agentes de IA, Claude Code, Codex, TypeScript, SQLite]
+kicker: "Open source · Agentes"
+glance: "Claude Code · Codex"
+measure:
+  text: "v0.1"
+  context: "Apache 2.0"
+---
+
+## Qué es
+Una herramienta local que registra cada sesión de Claude Code y Codex, la vincula con el harness que la produjo (instrucciones, skills, hooks y ajustes) y agrupa los fallos que se repiten.
+
+## Qué incluye
+- Un tablero kanban en vivo del trabajo de los agentes.
+- Importación de las sesiones que ya están en disco.
+- Un registro SQLite append-only con cadena de hashes, exportable y verificable sin HAT.
+
+No lanza agentes, no llama a ningún modelo y no envía datos fuera del equipo.
+
+## Estado
+En construcción: versión preliminar 0.1, con licencia Apache 2.0.

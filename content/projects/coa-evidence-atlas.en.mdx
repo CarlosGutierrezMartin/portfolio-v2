@@ -1,0 +1,58 @@
+---
+title: "COA Evidence Atlas"
+summary: "A citation-first knowledge base on patient-reported outcomes in breast cancer trials."
+order: 2
+year: 2026
+role: "Data and AI · Solo"
+category: data
+featured: true
+status: in-progress
+impact: "1,573 phase 3 trials and 10,781 registered outcomes, linked to their instruments with 0.895 recall."
+links:
+  - label: "GitHub"
+    url: "https://github.com/CarlosGutierrezMartin/COA"
+tags: [Python, PostgreSQL, pgvector, RAG, ClinicalTrials.gov]
+kicker: "Data · RAG"
+glance: "1,573 trials · 10,781 outcomes"
+measure:
+  label: "Recall"
+  value: 0.895
+  digits: 3
+  context: "95% CI 0.853–0.919"
+  scale: { min: 0.8, max: 1, ticks: [0.8, 0.9, 1] }
+  ci: [0.853, 0.919]
+  note: "Stratified sample of 160 · 95% CI 0.853–0.919"
+  hero: true
+bench:
+  note: "Stratified sample of 160 registered outcomes; the evaluation questions were written before indexing."
+  tiles:
+    - label: "Outcome → instrument recall"
+      value: 0.895
+      detail: "95% CI 0.853–0.919"
+      scale: { min: 0.8, max: 1 }
+      ci: [0.853, 0.919]
+    - label: "Wrong links"
+      text: "0 of 40"
+      detail: "among the resolved links in the sample"
+    - label: "Phase 3 trials"
+      text: "1,573"
+      detail: "from ClinicalTrials.gov, ingested weekly"
+    - label: "Registered outcomes"
+      text: "10,781"
+      detail: "linked to their instrument with method and confidence"
+---
+
+## What it is
+Choosing which patient-reported outcomes to measure in a trial, and with which questionnaires, means cross-checking regulatory guidance, trial registries and reports. COA Evidence Atlas brings it together from public sources only and answers in natural language: every claim links to the exact passage that supports it, and it says when there is no evidence.
+
+## How it works
+- Ingestion of FDA and EMA guidance: download, parsing, bge-m3 embeddings run locally, and loading into PostgreSQL.
+- Hybrid search (full-text and vectors fused with RRF) plus a reranker.
+- Weekly ClinicalTrials.gov ingestion, resolving each registered outcome to the instrument it uses, with method and confidence. Uncertain links go to human review.
+- Licensed instruments are stored as metadata only: their items are never indexed.
+
+## Measured
+On a stratified sample of 160 outcomes: 0.895 recall (95% CI: 0.853–0.919) and no wrong link among the 40 resolved links in the sample. The evaluation questions were written before indexing.
+
+## Status
+Work in progress. A personal project, not affiliated with any company; it maps evidence and gives no clinical advice.

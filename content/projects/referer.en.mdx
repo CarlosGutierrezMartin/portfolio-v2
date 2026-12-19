@@ -1,0 +1,37 @@
+---
+title: "Referer"
+summary: "Sources linked to the exact second of every YouTube video."
+order: 3
+year: 2026
+role: "Full-stack · Solo"
+category: product
+featured: true
+status: in-progress
+prototype: referer
+impact: "Sources light up when the video reaches the cited moment."
+demo: "https://referer-murex.vercel.app"
+tags: [Next.js, TypeScript, Supabase, Chrome extension, YouTube Data API]
+kicker: "Product · Full-stack"
+cover:
+  src: "/projects/referer/app.png"
+  alt: "Referer's landing page."
+  width: 1440
+  height: 900
+measure:
+  text: "Demo"
+  context: "web app and Chrome extension"
+---
+
+## What it is
+A web app and a Chrome extension that let creators link each claim in a video to its source, at the exact second it is made. Viewers see them in sync, on YouTube or on a public page for the video.
+
+## How it works
+- The creator imports the video by its URL and adds sources to each timestamp.
+- They verify their channel with Google, so their sources stand apart from those other people contribute.
+- They export the timestamped sources to the YouTube description.
+
+## Stack
+Next.js, TypeScript, Supabase (Google sign-in, PostgreSQL and an edge function), the YouTube API and a Chrome extension (Manifest V3).
+
+## Status
+Work in progress.

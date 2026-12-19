@@ -1,0 +1,111 @@
+---
+title: "GlaucoSeg"
+summary: "Optic disc and cup segmentation to prioritise suspected glaucoma cases in retinal images."
+order: 1
+year: 2026
+role: "Bachelor's thesis · Solo"
+category: ai
+featured: true
+prototype: glaucoseg
+impact: "0.90 Dice on the optic disc and 0.86 AUC on REFUGE Test400, a set never used for tuning."
+links:
+  - label: "GitHub"
+    url: "https://github.com/CarlosGutierrezMartin/TFG_CGIS_GLAUCOMA_DETECTION"
+tags: [Deep Learning, U-Net, TensorFlow/Keras, REFUGE, FastAPI]
+kicker: "AI · Vision"
+cover:
+  src: "/projects/glaucoseg/interfaz.jpg"
+  alt: "GlaucoSeg screening interface: suspicion probability, risk band and the disc and cup segmentation next to the retinal image."
+  width: 1038
+  height: 608
+measure:
+  label: "AUC"
+  value: 0.861
+  digits: 2
+  context: "REFUGE Test400"
+  scale: { min: 0.5, max: 1, ticks: [0.5, 0.75, 1] }
+  ci: [0.807, 0.910]
+  note: "REFUGE Test400 · 95% CI 0.81–0.91 · 0.5 = chance"
+  hero: true
+bench:
+  note: "REFUGE Test400: 40 glaucoma and 360 healthy eyes, untouched until the final evaluation."
+  tiles:
+    - label: "Suspicion AUC"
+      value: 0.861
+      detail: "95% CI 0.807–0.910"
+      scale: { min: 0.5, max: 1 }
+      ci: [0.807, 0.910]
+    - label: "Optic disc Dice"
+      value: 0.901
+      detail: "95% CI 0.895–0.906"
+      scale: { min: 0, max: 1 }
+      ci: [0.895, 0.906]
+    - label: "Mean vCDR error"
+      value: 0.064
+      detail: "0.085 before the affine correction"
+    - label: "Training"
+      text: "400"
+      detail: "official REFUGE images · 5 folds · 196 min on one A100"
+  compare:
+    title: "Against the REFUGE challenge (MICCAI 2018)"
+    columns: ["Metric", "GlaucoSeg", "Range of the teams"]
+    rows:
+      - ["AUC", "0.861", "0.846 – 0.989"]
+      - ["Optic disc Dice", "0.901", "0.877 – 0.960"]
+      - ["vCDR error", "0.085", "0.041 – 0.154"]
+    source:
+      label: "Orlando et al., Medical Image Analysis, 2020"
+      url: "https://doi.org/10.1016/j.media.2019.101570"
+  headroom:
+    title: "Where the headroom is"
+    text: "With the vCDR from the expert annotation, the same method reaches an AUC of 0.946. The gap comes from the cup segmentation."
+    scale: { min: 0.8, max: 1 }
+    value: 0.861
+    valueLabel: "today"
+    target: 0.946
+    targetLabel: "with expert annotation"
+---
+
+## Goal
+Glaucoma damages the optic nerve without symptoms until late stages, and screening depends on a specialist reviewing every retinal image. GlaucoSeg segments the optic disc and cup, measures their shape and turns those measurements into a suspicion signal to prioritise which cases to refer to an ophthalmologist first. It supports screening; it is not a diagnosis.
+
+<Figure
+  src="/projects/glaucoseg/interfaz.jpg"
+  width={1038}
+  height={608}
+  alt="Screening interface in Spanish: on the left, a 6% probability with low suspicion; on the right, the original retinal image and the predicted segmentation, with the disc in green and the cup in red."
+  caption="The screening interface: calibrated probability, risk band, clinical notice and the segmentation next to the original image."
+/>
+
+## Data preparation
+Each retinal image is cropped around the optic disc, resized to 512 × 512 and contrast-enhanced with CLAHE. Augmentation respects anatomy: no vertical flips, which would invert the upper and lower rim, and no occlusions that could erase the cup, which covers only 2% to 5% of the crop.
+
+<Figure
+  src="/projects/glaucoseg/preprocesado.jpg"
+  width={1209}
+  height={309}
+  alt="Four panels: the full fundus image with the region of interest, the resized crop, the crop with CLAHE and the three-class mask."
+  caption="From the full fundus image to the training mask: region of interest, crop, CLAHE and background, disc and cup mask."
+/>
+
+## Model
+U-Net with an InceptionResNetV2 backbone pretrained on ImageNet (TensorFlow/Keras). Stratified 5-fold cross-validation on the 400 annotated REFUGE images, an ensemble of the 5 models and test-time augmentation. The loss combines a weighted multiclass Tversky loss with Focal loss, so the cup, the smallest class, isn't lost. The five folds trained in about 196 minutes on an A100 GPU.
+
+## From pixels to suspicion
+Anatomical post-processing cleans the masks: it keeps the main region of each class, fills holes and removes any cup outside the disc. Six morphological biomarkers come out of it (vCDR, hCDR, area-CDR, rCDR, neuroretinal rim and ISNT-like). An affine correction reduces the model's bias towards overestimating the cup, and the final score weights vCDR, rCDR and ISNT-like with a threshold calibrated on Validation400. Test400 was untouched until the final evaluation.
+
+## Results on Test400
+- Optic disc segmentation with a 0.90 Dice.
+- The affine correction cuts the mean vCDR error by nearly 25%.
+- The suspicion score separates cases with and without glaucoma with a 0.86 AUC.
+
+<Figure
+  src="/projects/glaucoseg/caso-acierto.jpg"
+  width={635}
+  height={262}
+  alt="A REFUGE Test400 case in three panels: the retinal image, the expert annotation and the system's prediction, with a predicted vCDR of 0.627 against a true 0.628."
+  caption="Retinal image, expert annotation and prediction for a Test400 case: predicted vCDR 0.627 against a true 0.628."
+/>
+
+## Application
+A stateless FastAPI REST API and a dependency-free HTML, CSS and JavaScript interface. Every response separates what the model segments, what the biomarkers indicate and what the system decides, and always includes the clinical notice. The interface loads Test400 cases and shows the probability, the risk band, the masks and, in a second layer, the biomarkers and the comparison with the expert annotation.

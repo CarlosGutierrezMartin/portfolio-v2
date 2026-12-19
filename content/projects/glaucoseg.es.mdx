@@ -1,0 +1,111 @@
+---
+title: "GlaucoSeg"
+summary: "Segmentación del disco y la copa óptica para priorizar casos de sospecha de glaucoma en retinografías."
+order: 1
+year: 2026
+role: "Trabajo de Fin de Grado · En solitario"
+category: ai
+featured: true
+prototype: glaucoseg
+impact: "Dice de 0,90 en el disco óptico y AUC de 0,86 en REFUGE Test400, un conjunto que no se usó para ajustar nada."
+links:
+  - label: "GitHub"
+    url: "https://github.com/CarlosGutierrezMartin/TFG_CGIS_GLAUCOMA_DETECTION"
+tags: [Deep Learning, U-Net, TensorFlow/Keras, REFUGE, FastAPI]
+kicker: "IA · Visión"
+cover:
+  src: "/projects/glaucoseg/interfaz.jpg"
+  alt: "Interfaz de cribado de GlaucoSeg: probabilidad de sospecha, banda de riesgo y segmentación del disco y la copa junto a la retinografía."
+  width: 1038
+  height: 608
+measure:
+  label: "AUC"
+  value: 0.861
+  digits: 2
+  context: "REFUGE Test400"
+  scale: { min: 0.5, max: 1, ticks: [0.5, 0.75, 1] }
+  ci: [0.807, 0.910]
+  note: "REFUGE Test400 · IC 95 % 0,81–0,91 · 0,5 = azar"
+  hero: true
+bench:
+  note: "REFUGE Test400: 40 glaucomas y 360 sanos, sin tocar hasta la evaluación final."
+  tiles:
+    - label: "AUC de sospecha"
+      value: 0.861
+      detail: "IC 95 % 0,807–0,910"
+      scale: { min: 0.5, max: 1 }
+      ci: [0.807, 0.910]
+    - label: "Dice del disco"
+      value: 0.901
+      detail: "IC 95 % 0,895–0,906"
+      scale: { min: 0, max: 1 }
+      ci: [0.895, 0.906]
+    - label: "Error medio del vCDR"
+      value: 0.064
+      detail: "0,085 antes de la corrección afín"
+    - label: "Entrenamiento"
+      text: "400"
+      detail: "imágenes oficiales de REFUGE · 5 pliegues · 196 min en una A100"
+  compare:
+    title: "Frente al reto REFUGE (MICCAI 2018)"
+    columns: ["Métrica", "GlaucoSeg", "Rango de los equipos"]
+    rows:
+      - ["AUC", "0,861", "0,846 – 0,989"]
+      - ["Dice del disco", "0,901", "0,877 – 0,960"]
+      - ["Error del vCDR", "0,085", "0,041 – 0,154"]
+    source:
+      label: "Orlando et al., Medical Image Analysis, 2020"
+      url: "https://doi.org/10.1016/j.media.2019.101570"
+  headroom:
+    title: "Dónde está el margen"
+    text: "Con el vCDR de la anotación experta, el mismo método llega a un AUC de 0,946. La distancia la pone la segmentación de la copa."
+    scale: { min: 0.8, max: 1 }
+    value: 0.861
+    valueLabel: "hoy"
+    target: 0.946
+    targetLabel: "con la anotación experta"
+---
+
+## Objetivo
+El glaucoma daña el nervio óptico sin dar síntomas hasta fases avanzadas, y el cribado depende de que un especialista revise cada retinografía. GlaucoSeg segmenta el disco y la copa óptica, mide su forma y convierte esas medidas en una señal de sospecha para priorizar qué casos derivar antes al oftalmólogo. Es una herramienta de apoyo al cribado, no un diagnóstico.
+
+<Figure
+  src="/projects/glaucoseg/interfaz.jpg"
+  width={1038}
+  height={608}
+  alt="Interfaz de cribado: a la izquierda, una probabilidad del 6 % con sospecha baja; a la derecha, la retinografía original y la segmentación predicha, con el disco en verde y la copa en rojo."
+  caption="La interfaz de cribado: probabilidad calibrada, banda de riesgo, aviso clínico y la segmentación junto a la imagen original."
+/>
+
+## Preparación de los datos
+Cada retinografía se recorta alrededor de la papila, se redimensiona a 512 × 512 y se mejora el contraste con CLAHE. El aumento de datos respeta la anatomía: sin volteo vertical, que invertiría la relación entre el anillo superior e inferior, ni oclusiones que podrían borrar la copa, que ocupa entre el 2 % y el 5 % del recorte.
+
+<Figure
+  src="/projects/glaucoseg/preprocesado.jpg"
+  width={1209}
+  height={309}
+  alt="Cuatro paneles: la retinografía completa con la región de interés, el recorte redimensionado, el recorte con CLAHE y la máscara de tres clases."
+  caption="Del fondo de ojo completo a la máscara de entrenamiento: región de interés, recorte, CLAHE y máscara de fondo, disco y copa."
+/>
+
+## Modelo
+U-Net con backbone InceptionResNetV2 preentrenado en ImageNet (TensorFlow/Keras). Validación cruzada estratificada de 5 pliegues sobre las 400 imágenes anotadas de REFUGE, ensemble de los 5 modelos y aumento en tiempo de test. La pérdida combina Tversky multiclase ponderada y Focal, pensada para que la copa, la clase más pequeña, no se pierda. Los cinco pliegues se entrenaron en unos 196 minutos en una GPU A100.
+
+## Del píxel a la sospecha
+Un postprocesamiento anatómico limpia las máscaras: se queda con la región principal de cada clase, rellena huecos y elimina la copa que cae fuera del disco. De ahí salen seis biomarcadores morfológicos (vCDR, hCDR, área-CDR, rCDR, anillo neurorretiniano e ISNT-like). Una corrección afín reduce el sesgo del modelo, que tendía a sobrestimar la copa, y la puntuación final pondera vCDR, rCDR e ISNT-like con un umbral calibrado en Validation400. Test400 no se tocó hasta la evaluación final.
+
+## Resultados en Test400
+- Segmentación del disco óptico con un Dice de 0,90.
+- La corrección afín reduce casi un 25 % el error medio del vCDR.
+- La puntuación de sospecha separa casos con y sin glaucoma con un AUC de 0,86.
+
+<Figure
+  src="/projects/glaucoseg/caso-acierto.jpg"
+  width={635}
+  height={262}
+  alt="Un caso de REFUGE Test400 en tres paneles: la retinografía, la anotación experta y la predicción del sistema, con un vCDR predicho de 0,627 frente a 0,628 real."
+  caption="Retinografía, anotación experta y predicción en un caso de Test400: vCDR predicho 0,627 frente a 0,628 real."
+/>
+
+## Aplicación
+Una API REST con FastAPI, sin estado, y una interfaz web en HTML, CSS y JavaScript sin dependencias. Cada respuesta separa lo que el modelo segmenta, lo que indican los biomarcadores y lo que decide el sistema, e incluye siempre el aviso clínico. La interfaz carga casos de Test400 y muestra la probabilidad, la banda de riesgo, las máscaras y, en una segunda capa, los biomarcadores y la comparación con la anotación experta.

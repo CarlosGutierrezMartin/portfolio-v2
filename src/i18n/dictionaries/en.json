@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "title": "Carlos Gutiérrez Martín",
+    "description": "Applied AI & Data Engineer in Madrid: medical vision, cited RAG and tools for agents, with their figures and their code."
+  },
+  "nav": {
+    "label": "Sections",
+    "home": "Home",
+    "work": "Work",
+    "journey": "Journey",
+    "education": "Education",
+    "about": "About",
+    "contact": "Contact",
+    "skip": "Skip to content",
+    "language": "Language",
+    "switchTo": "Leer en español",
+    "switchCode": "ES"
+  },
+  "profile": {
+    "headline": "Applied AI & Data Engineer",
+    "base": "Madrid",
+    "focus": "Medical vision, cited RAG and tools for agents.",
+    "rows": {
+      "profile": "Profile",
+      "base": "Based in",
+      "focus": "Focus",
+      "contact": "Contact"
+    }
+  },
+  "hero": {
+    "titleA": "AI and data",
+    "titleB": "you can measure.",
+    "body": "Models, pipelines and AI products, from idea to delivery. Where there are figures, they come with their confidence interval.",
+    "cta": "See the work"
+  },
+  "bench": {
+    "title": "Test bench",
+    "subtitle": "95% CI"
+  },
+  "work": {
+    "title": "Selected work",
+    "measure": "Measure",
+    "year": "Year",
+    "inProgress": "In progress",
+    "open": "Open the case"
+  },
+  "journey": {
+    "title": "Journey",
+    "present": "present"
+  },
+  "education": {
+    "title": "Education",
+    "inProgress": "In progress"
+  },
+  "about": {
+    "title": "About",
+    "lead": "I build end-to-end data and AI solutions: pipeline automation, BI, deep learning models and agentic workflows. Currently at Bluetab, an IBM Company; before that, QA automation at NTT DATA.",
+    "lenses": ["Data", "AI", "Quality"],
+    "lensBody": [
+      "ETL, data models and reporting on GCP.",
+      "Agents with LangGraph and LangChain; deep learning with TensorFlow.",
+      "Automated testing with BDD, Selenium and Appium."
+    ]
+  },
+  "contact": {
+    "title": "Let's talk.",
+    "body": "Data, AI or product: drop me a line.",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "case": {
+    "back": "All work",
+    "summary": "What it is",
+    "role": "Role",
+    "year": "Year",
+    "stack": "Stack",
+    "status": "Status",
+    "links": "Links",
+    "shipped": "Shipped",
+    "inProgress": "In progress",
+    "demo": "Open the web app",
+    "bench": "Test bench",
+    "source": "Source",
+    "tryIt": "Try it",
+    "story": "The case",
+    "prev": "Previous",
+    "next": "Next",
+    "fundus": "A Test400 case in characters: the disc in white and the cup in orange, as the model segments them. Predicted vCDR 0.627; actual 0.628.",
+    "mockNote": "Placeholder content."
+  },
+  "keyboard": {
+    "label": "Keyboard: portfolio shortcuts",
+    "open": "Show the keyboard",
+    "screen": "Keyboard screen",
+    "hintHome": "1–5 sections",
+    "hintCase": "← → other cases",
+    "prev": "Previous case",
+    "next": "Next case"
+  },
+  "intro": {
+    "label": "Carlos Gutiérrez Martín · portfolio",
+    "loading": "loading",
+    "ready": "ready",
+    "projects": "projects",
+    "jobs": "roles",
+    "skip": "Any key to skip"
+  },
+  "footer": {
+    "rights": "Carlos Gutiérrez Martín",
+    "made": "Built with Next.js, Switzer and Geist Mono."
+  },
+  "notFound": {
+    "title": "Nothing here.",
+    "back": "Back to home"
+  }
+}
