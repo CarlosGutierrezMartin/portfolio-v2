@@ -18,52 +18,15 @@ cover:
   alt: "Interfaz de cribado de GlaucoSeg: probabilidad de sospecha, banda de riesgo y segmentación del disco y la copa junto a la retinografía."
   width: 1038
   height: 608
-measure:
-  label: "AUC"
-  value: 0.861
-  digits: 2
-  context: "REFUGE Test400"
-  scale: { min: 0.5, max: 1, ticks: [0.5, 0.75, 1] }
-  ci: [0.807, 0.910]
-  note: "REFUGE Test400 · IC 95 % 0,81–0,91 · 0,5 = azar"
-  hero: true
-bench:
-  note: "REFUGE Test400: 40 glaucomas y 360 sanos, sin tocar hasta la evaluación final."
-  tiles:
-    - label: "AUC de sospecha"
-      value: 0.861
-      detail: "IC 95 % 0,807–0,910"
-      scale: { min: 0.5, max: 1 }
-      ci: [0.807, 0.910]
-    - label: "Dice del disco"
-      value: 0.901
-      detail: "IC 95 % 0,895–0,906"
-      scale: { min: 0, max: 1 }
-      ci: [0.895, 0.906]
-    - label: "Error medio del vCDR"
-      value: 0.064
-      detail: "0,085 antes de la corrección afín"
-    - label: "Entrenamiento"
-      text: "400"
-      detail: "imágenes oficiales de REFUGE · 5 pliegues · 196 min en una A100"
-  compare:
-    title: "Frente al reto REFUGE (MICCAI 2018)"
-    columns: ["Métrica", "GlaucoSeg", "Rango de los equipos"]
-    rows:
-      - ["AUC", "0,861", "0,846 – 0,989"]
-      - ["Dice del disco", "0,901", "0,877 – 0,960"]
-      - ["Error del vCDR", "0,085", "0,041 – 0,154"]
-    source:
-      label: "Orlando et al., Medical Image Analysis, 2020"
-      url: "https://doi.org/10.1016/j.media.2019.101570"
-  headroom:
-    title: "Dónde está el margen"
-    text: "Con el vCDR de la anotación experta, el mismo método llega a un AUC de 0,946. La distancia la pone la segmentación de la copa."
-    scale: { min: 0.8, max: 1 }
-    value: 0.861
-    valueLabel: "hoy"
-    target: 0.946
-    targetLabel: "con la anotación experta"
+proof:
+  value: "Demo"
+  context: "pruébalo en el navegador"
+  href: "#try"
+  hook: true
+highlights:
+  - { value: "0,90", label: "Dice en el disco óptico" }
+  - { value: "0,86", label: "AUC en REFUGE Test400" }
+  - { value: "6", label: "biomarcadores morfológicos" }
 ---
 
 ## Objetivo
@@ -92,7 +55,7 @@ Cada retinografía se recorta alrededor de la papila, se redimensiona a 512 × 5
 U-Net con backbone InceptionResNetV2 preentrenado en ImageNet (TensorFlow/Keras). Validación cruzada estratificada de 5 pliegues sobre las 400 imágenes anotadas de REFUGE, ensemble de los 5 modelos y aumento en tiempo de test. La pérdida combina Tversky multiclase ponderada y Focal, pensada para que la copa, la clase más pequeña, no se pierda. Los cinco pliegues se entrenaron en unos 196 minutos en una GPU A100.
 
 ## Del píxel a la sospecha
-Un postprocesamiento anatómico limpia las máscaras: se queda con la región principal de cada clase, rellena huecos y elimina la copa que cae fuera del disco. De ahí salen seis biomarcadores morfológicos (vCDR, hCDR, área-CDR, rCDR, anillo neurorretiniano e ISNT-like). Una corrección afín reduce el sesgo del modelo, que tendía a sobrestimar la copa, y la puntuación final pondera vCDR, rCDR e ISNT-like con un umbral calibrado en Validation400. Test400 no se tocó hasta la evaluación final.
+Un postprocesamiento anatómico limpia las máscaras: se queda con la región principal de cada clase, rellena huecos y elimina la copa que cae fuera del disco. De ahí salen seis biomarcadores morfológicos (vCDR, hCDR, área-CDR, rCDR, anillo neurorretiniano e ISNT-like). Una corrección afín ajusta el vCDR y la puntuación final pondera vCDR, rCDR e ISNT-like con un umbral calibrado en Validation400. Test400 no se tocó hasta la evaluación final.
 
 ## Resultados en Test400
 - Segmentación del disco óptico con un Dice de 0,90.

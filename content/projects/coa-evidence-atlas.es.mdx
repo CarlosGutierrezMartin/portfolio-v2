@@ -14,32 +14,14 @@ links:
 tags: [Python, PostgreSQL, pgvector, RAG, ClinicalTrials.gov]
 kicker: "Datos · RAG"
 glance: "1.573 ensayos · 10.781 resultados"
-measure:
-  label: "Recall"
-  value: 0.895
-  digits: 3
-  context: "IC 95 % 0,853–0,919"
-  scale: { min: 0.8, max: 1, ticks: [0.8, 0.9, 1] }
-  ci: [0.853, 0.919]
-  note: "Muestra estratificada de 160 · IC 95 % 0,853–0,919"
-  hero: true
-bench:
-  note: "Muestra estratificada de 160 resultados registrados; las preguntas de evaluación se escribieron antes de indexar."
-  tiles:
-    - label: "Recall resultado → instrumento"
-      value: 0.895
-      detail: "IC 95 % 0,853–0,919"
-      scale: { min: 0.8, max: 1 }
-      ci: [0.853, 0.919]
-    - label: "Vínculos erróneos"
-      text: "0 de 40"
-      detail: "entre los vínculos resueltos de la muestra"
-    - label: "Ensayos de fase 3"
-      text: "1.573"
-      detail: "de ClinicalTrials.gov, con ingesta semanal"
-    - label: "Resultados registrados"
-      text: "10.781"
-      detail: "vinculados a su instrumento con método y confianza"
+proof:
+  value: "10.781"
+  context: "resultados de 1.573 ensayos, vinculados a su instrumento"
+  hook: true
+highlights:
+  - { value: "1.573", label: "ensayos de fase 3" }
+  - { value: "10.781", label: "resultados registrados" }
+  - { value: "0,895", label: "recall al vincular resultado e instrumento" }
 ---
 
 ## Qué es
@@ -52,7 +34,4 @@ Elegir qué resultados reportados por la paciente medir en un ensayo, y con qué
 - Los instrumentos con licencia solo se guardan como metadatos: nunca se indexan sus ítems.
 
 ## Medido
-Sobre una muestra estratificada de 160 resultados: recall de 0,895 (IC 95 %: 0,853–0,919) y ningún vínculo erróneo entre los 40 vínculos resueltos de la muestra. Las preguntas de evaluación se escribieron antes de indexar.
-
-## Estado
-En construcción. Proyecto personal, sin relación con ninguna empresa; mapea evidencia y no da consejo clínico.
+Recall de 0,895 al vincular cada resultado con su instrumento, sin ningún vínculo erróneo en la muestra revisada. Las preguntas de evaluación se escribieron antes de indexar.

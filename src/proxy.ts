@@ -1,15 +1,14 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { isLocale, negotiateLocale } from "@/i18n/config";
+import { defaultLocale, isLocale } from "@/i18n/config";
 
-// Sends locale-less paths ("/", "/build") to the visitor's language.
+// Sends locale-less paths ("/") to the English site; the language switch leads to Spanish.
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const firstSegment = pathname.split("/")[1] ?? "";
   if (isLocale(firstSegment)) return;
 
-  const locale = negotiateLocale(request.headers.get("accept-language"));
-  request.nextUrl.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+  request.nextUrl.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(request.nextUrl);
 }
 

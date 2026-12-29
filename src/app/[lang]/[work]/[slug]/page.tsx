@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Prototype } from "@/components/prototypes";
 import { CaseAside } from "@/components/site/Aside";
-import { CaseBench, CaseNav, CaseVisual } from "@/components/site/Case";
+import { CaseHighlights, CaseNav, CaseVisual } from "@/components/site/Case";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Footer } from "@/components/site/Home";
 import { Mdx } from "@/content/mdx";
@@ -83,7 +83,7 @@ export default async function CasePage({ params }: PageProps<"/[lang]/[work]/[sl
       </aside>
       <main id="main" className="shell-main">
         <CaseVisual project={project} locale={locale} dict={dict} />
-        <CaseBench project={project} locale={locale} dict={dict} />
+        <CaseHighlights project={project} locale={locale} dict={dict} />
         {data.prototype && (
           <section aria-labelledby="try">
             <SectionHeading id="try" title={dict.case.tryIt} />

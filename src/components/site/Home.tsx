@@ -5,9 +5,8 @@ import { Mdx } from "@/content/mdx";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { contactLinks } from "@/lib/contact";
-import { formatFigure, formatRange } from "@/lib/format";
+import { formatRange } from "@/lib/format";
 import { anchors, casePath } from "@/lib/routes";
-import { Meter } from "./Meter";
 import { SectionHeading } from "./SectionHeading";
 import { Waves } from "./Waves";
 
@@ -37,36 +36,35 @@ export function Hero({ locale, dict }: WithCopy) {
   );
 }
 
-function figure(project: Project, locale: Locale) {
-  const m = project.data.measure;
-  if (!m) return null;
-  return m.value !== undefined ? formatFigure(m.value, m.digits, locale) : m.text;
-}
-
-// The two measured results, each in its own panel, on their real scales.
-export function BenchCards({ projects, locale, dict }: WithCopy & { projects: Project[] }) {
-  const measured = projects.filter((p) => p.data.measure?.hero && p.data.measure.value !== undefined && p.data.measure.scale);
-  if (measured.length === 0) return null;
+// What can be opened right now: a demo, a live app, an open repository, the data behind a project.
+export function Hook({ projects, locale, dict }: WithCopy & { projects: Project[] }) {
+  const items = projects.filter((p) => p.data.proof?.hook);
+  if (items.length === 0) return null;
   return (
-    <section aria-label={dict.bench.title} className="grid gap-[var(--gap)] md:grid-cols-2">
-      {measured.map((project) => {
-        const m = project.data.measure!;
-        return (
-          <Link key={project.slug} href={casePath(locale, project.slug)} className="panel group block p-[var(--pad)] pb-6">
-            <div className="flex items-baseline justify-between gap-4">
-              <span className="eyebrow">{dict.bench.title}</span>
-              <span className="eyebrow">{dict.bench.subtitle}</span>
-            </div>
-            <div className="mt-6 flex items-baseline justify-between gap-4">
-              <span className="font-mono text-[40px] leading-none font-medium tracking-[-0.04em]">{figure(project, locale)}</span>
-              <span className="text-right text-[13px] text-fg-muted">
-                {m.label} · <span className="text-fg transition-colors group-hover:text-signal">{project.data.title}</span>
+    <section aria-label={dict.hook.title} className="grid gap-[var(--gap)] sm:grid-cols-2 xl:grid-cols-4">
+      {items.map((project) => {
+        const proof = project.data.proof!;
+        const external = proof.href?.startsWith("http");
+        const href = !proof.href ? casePath(locale, project.slug) : external ? proof.href : `${casePath(locale, project.slug)}${proof.href}`;
+        const content = (
+          <>
+            <span className="flex items-center justify-between gap-3">
+              <span className="muted eyebrow">{project.data.title}</span>
+              <span aria-hidden className="text-[15px]">
+                {external ? "↗" : "→"}
               </span>
-            </div>
-            <div className="mt-5">
-              <Meter min={m.scale!.min} max={m.scale!.max} value={m.value!} ci={m.ci} ticks={m.scale!.ticks} locale={locale} />
-            </div>
-            {m.note && <p className="mt-3 font-mono text-[11px] text-fg-muted">{m.note}</p>}
+            </span>
+            <span className="font-display mt-10 block text-[clamp(30px,2.6vw,42px)] leading-none">{proof.value}</span>
+            <span className="muted mt-3 block text-[13.5px] leading-snug">{proof.context}</span>
+          </>
+        );
+        return external ? (
+          <a key={project.slug} href={href} target="_blank" rel="noreferrer" className="panel hover-row flex flex-col p-6">
+            {content}
+          </a>
+        ) : (
+          <Link key={project.slug} href={href} className="panel hover-row flex flex-col p-6">
+            {content}
           </Link>
         );
       })}
@@ -96,7 +94,7 @@ function ProjectVisual({ project, wide }: { project: Project; wide: boolean }) {
 }
 
 function ProjectCard({ project, index, wide, locale, dict }: WithCopy & { project: Project; index: number; wide: boolean }) {
-  const { title, kicker, summary, measure, year, status } = project.data;
+  const { title, kicker, summary, proof, year } = project.data;
   return (
     <Link href={casePath(locale, project.slug)} className="card" aria-label={`${title}. ${dict.work.open}`}>
       <ProjectVisual project={project} wide={wide} />
@@ -104,18 +102,14 @@ function ProjectCard({ project, index, wide, locale, dict }: WithCopy & { projec
         <span className="muted font-mono text-[12px] leading-6">{String(index + 1).padStart(2, "0")}</span>
         <div>
           <h3 className="font-display text-[24px] leading-tight">{title}</h3>
-          <p className="muted mt-1 font-mono text-[11px]">
-            {kicker}
-            {status === "in-progress" && <> · {dict.work.inProgress}</>}
-          </p>
+          <p className="muted mt-1 font-mono text-[11px]">{kicker}</p>
         </div>
         <p className={`muted col-start-2 text-[14px] leading-snug ${wide ? "md:col-start-auto" : ""}`}>{summary}</p>
         <div className={`col-start-2 flex items-baseline justify-between gap-4 ${wide ? "md:col-start-auto md:flex-col md:items-end md:gap-1" : ""}`}>
-          {measure && (
-            <span className="font-mono text-[15px] font-medium">
-              {measure.label && <>{measure.label} </>}
-              {measure.value !== undefined ? formatFigure(measure.value, measure.digits, locale) : measure.text}
-              <span className="muted ml-2 font-sans text-[12px] font-normal">{measure.context}</span>
+          {proof && (
+            <span className="font-mono text-[14px] font-medium">
+              {proof.value}
+              <span className="muted ml-2 font-sans text-[12px] font-normal">{proof.context}</span>
             </span>
           )}
           <span className="muted font-mono text-[12px]">{year}</span>
@@ -129,7 +123,7 @@ function ProjectCard({ project, index, wide, locale, dict }: WithCopy & { projec
 export function WorkGrid({ projects, locale, dict }: WithCopy & { projects: Project[] }) {
   return (
     <section aria-labelledby={anchors[locale].work}>
-      <SectionHeading id={anchors[locale].work} title={dict.work.title} aside={String(projects.length).padStart(2, "0")} />
+      <SectionHeading id={anchors[locale].work} title={dict.work.title} keyNumber={1} aside={String(projects.length).padStart(2, "0")} />
       <ul className="grid gap-[var(--gap)] md:grid-cols-2">
         {projects.map((project, i) => (
           <li key={project.slug} className={`panel ${i === 0 ? "md:col-span-2" : ""}`}>
@@ -141,34 +135,36 @@ export function WorkGrid({ projects, locale, dict }: WithCopy & { projects: Proj
   );
 }
 
+// The career as a timeline in a single panel: dates on the left, the role on the right.
 export function Journey({ jobs, locale, dict }: WithCopy & { jobs: Job[] }) {
   return (
     <section aria-labelledby={anchors[locale].journey}>
-      <SectionHeading id={anchors[locale].journey} title={dict.journey.title} />
-      <ul className="grid gap-[var(--gap)] md:grid-cols-2">
-        {jobs.map((job) => (
-          <li key={job.slug} className="panel flex flex-col p-[var(--pad)]">
-            <p className="eyebrow flex items-center gap-2">
-              {job.data.end === null && <span aria-hidden className="size-1.5 rounded-full bg-ok" />}
-              {formatRange(job.data.start, job.data.end, locale, dict.journey.present)}
-            </p>
-            <h3 className="font-display mt-6 text-[26px] leading-tight">{job.data.role}</h3>
-            <p className="mt-1 text-[14px] text-fg-muted">
-              {[job.data.company, job.data.client, job.data.location].filter(Boolean).join(" · ")}
-            </p>
-            <div className="prose mt-4 [&_li]:text-[14.5px] [&_li]:leading-relaxed">
-              <Mdx source={job.body} />
+      <SectionHeading id={anchors[locale].journey} title={dict.journey.title} keyNumber={2} />
+      <ol className="panel px-[var(--pad)] py-2">
+        {jobs.map((job, i) => (
+          <li key={job.slug} className={`grid gap-x-10 gap-y-3 py-8 md:grid-cols-[200px_1fr] ${i > 0 ? "border-t border-line" : ""}`}>
+            <div className="relative md:pl-6">
+              <span aria-hidden className={`absolute top-1.5 left-0 hidden size-2 rounded-full md:block ${job.data.end === null ? "bg-ok" : "border border-fg-muted"}`} />
+              <p className="font-mono text-[12px] tracking-[0.04em] uppercase">{formatRange(job.data.start, job.data.end, locale, dict.journey.present)}</p>
+              <p className="mt-1 text-[13px] text-fg-muted">{job.data.location}</p>
             </div>
-            <ul className="mt-auto flex flex-wrap gap-1.5 pt-6 font-mono text-[11px] text-fg-muted">
-              {job.data.tags.map((tag) => (
-                <li key={tag} className="rounded-pill border border-line px-2.5 py-1">
-                  {tag}
-                </li>
-              ))}
-            </ul>
+            <div>
+              <h3 className="font-display text-[clamp(24px,2.2vw,32px)] leading-tight">{job.data.role}</h3>
+              <p className="mt-1 text-[14.5px] text-fg-muted">{[job.data.company, job.data.client].filter(Boolean).join(" · ")}</p>
+              <div className="prose mt-4 [&_li]:text-[15px] [&_li]:leading-relaxed">
+                <Mdx source={job.body} />
+              </div>
+              <ul className="mt-5 flex flex-wrap gap-1.5 font-mono text-[11px] text-fg-muted">
+                {job.data.tags.map((tag) => (
+                  <li key={tag} className="rounded-pill border border-line px-2.5 py-1">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </li>
         ))}
-      </ul>
+      </ol>
     </section>
   );
 }
@@ -176,7 +172,7 @@ export function Journey({ jobs, locale, dict }: WithCopy & { jobs: Job[] }) {
 export function Education({ studies, locale, dict }: WithCopy & { studies: Study[] }) {
   return (
     <section aria-labelledby={anchors[locale].education}>
-      <SectionHeading id={anchors[locale].education} title={dict.education.title} aside={String(studies.length).padStart(2, "0")} />
+      <SectionHeading id={anchors[locale].education} title={dict.education.title} keyNumber={3} aside={String(studies.length).padStart(2, "0")} />
       <div className="panel px-[var(--pad)] py-3">
         <ul>
           {studies.map((study, i) => (
@@ -194,17 +190,18 @@ export function Education({ studies, locale, dict }: WithCopy & { studies: Study
   );
 }
 
+// About sits on paper: the one light panel of the page.
 export function About({ locale, dict }: WithCopy) {
   return (
     <section aria-labelledby={anchors[locale].about}>
-      <SectionHeading id={anchors[locale].about} title={dict.about.title} />
-      <div className="panel p-[var(--pad)]">
-        <p className="max-w-[40ch] text-[clamp(20px,2vw,26px)] leading-snug tracking-[-0.01em]">{dict.about.lead}</p>
-        <dl className="mt-10 grid gap-[var(--gap)] md:grid-cols-3">
+      <SectionHeading id={anchors[locale].about} title={dict.about.title} keyNumber={4} />
+      <div className="panel bg-fg p-[var(--pad)] text-canvas">
+        <p className="max-w-[34ch] text-[clamp(22px,2.3vw,32px)] leading-[1.25] tracking-[-0.015em]">{dict.about.lead}</p>
+        <dl className="mt-12 grid gap-x-8 gap-y-6 border-t border-canvas/15 pt-6 md:grid-cols-3">
           {dict.about.lenses.map((lens, i) => (
-            <div key={lens} className="rounded-window bg-raised p-5">
-              <dt className="eyebrow">{lens}</dt>
-              <dd className="mt-3 text-[14.5px] leading-relaxed text-fg">{dict.about.lensBody[i]}</dd>
+            <div key={lens}>
+              <dt className="font-mono text-[11px] tracking-[0.07em] uppercase text-canvas/60">{lens}</dt>
+              <dd className="mt-2 text-[15px] leading-relaxed">{dict.about.lensBody[i]}</dd>
             </div>
           ))}
         </dl>
@@ -216,21 +213,21 @@ export function About({ locale, dict }: WithCopy) {
 export function Contact({ locale, dict }: WithCopy) {
   return (
     <section aria-labelledby={anchors[locale].contact}>
-      <SectionHeading id={anchors[locale].contact} title={dict.nav.contact} />
-      <div className="panel p-[var(--pad)]">
-        <p className="font-display text-[clamp(48px,7vw,104px)] leading-[0.9]">{dict.contact.title}</p>
-        <p className="mt-4 text-[16px] text-fg-muted">{dict.contact.body}</p>
-        <ul className="mt-10 border-t border-line">
+      <SectionHeading id={anchors[locale].contact} title={dict.nav.contact} keyNumber={5} />
+      <div className="panel bg-signal p-[var(--pad)] text-on-signal">
+        <p className="font-display text-[clamp(56px,8vw,128px)] leading-[0.9]">{dict.contact.title}</p>
+        <p className="mt-4 text-[17px] text-on-signal/85">{dict.contact.body}</p>
+        <ul className="mt-12 border-t border-on-signal/20">
           {contactLinks.map((link) => (
-            <li key={link.key} className="border-b border-line">
+            <li key={link.key} className="border-b border-on-signal/20">
               <a
                 href={link.href}
                 target={link.key === "email" ? undefined : "_blank"}
                 rel="noreferrer"
-                className="hover-row -mx-3 grid grid-cols-[1fr_auto] items-baseline gap-4 rounded-key px-3 py-4 md:grid-cols-[160px_1fr_auto]"
+                className="hover-row-ink -mx-3 grid grid-cols-[1fr_auto] items-baseline gap-4 rounded-key px-3 py-4 md:grid-cols-[160px_1fr_auto]"
               >
-                <span className="muted eyebrow hidden md:block">{dict.contact[link.key]}</span>
-                <span className="text-[17px]">{link.value}</span>
+                <span className="hidden font-mono text-[11px] tracking-[0.07em] uppercase opacity-80 md:block">{dict.contact[link.key]}</span>
+                <span className="text-[18px]">{link.value}</span>
                 <span aria-hidden>↗</span>
               </a>
             </li>

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Carlos Gutiérrez Martín",
-    "description": "Applied AI & Data Engineer en Madrid: visión médica, RAG con citas y herramientas para agentes, con sus cifras y su código."
+    "description": "Applied AI & Data Engineer en Madrid: visión médica, RAG con citas y herramientas para agentes de IA."
   },
   "nav": {
     "label": "Secciones",
@@ -19,27 +19,26 @@
   "profile": {
     "headline": "Applied AI & Data Engineer",
     "base": "Madrid",
-    "focus": "Visión médica, RAG con citas y herramientas para agentes.",
+    "focus": "Python · SQL · TypeScript · LangGraph · GCP · TensorFlow",
     "rows": {
       "profile": "Perfil",
       "base": "Base",
-      "focus": "Enfoque",
+      "focus": "Stack",
       "contact": "Contacto"
     }
   },
   "hero": {
-    "titleA": "IA y datos",
-    "titleB": "que se pueden medir.",
-    "body": "Modelos, pipelines y productos con IA, de la idea a la entrega. Donde hay cifras, van con su intervalo de confianza.",
+    "titleA": "IA y datos,",
+    "titleB": "de principio a fin.",
+    "body": "Visión médica, RAG con citas y herramientas para agentes de IA: demos que se pueden probar y código que se puede leer.",
     "cta": "Ver el trabajo"
   },
-  "bench": {
-    "title": "Banco de pruebas",
-    "subtitle": "IC 95 %"
+  "hook": {
+    "title": "Para abrir y probar",
+    "open": "Abrir"
   },
   "work": {
     "title": "Trabajo seleccionado",
-    "measure": "Medida",
     "year": "Año",
     "inProgress": "En construcción",
     "open": "Ver el caso"
@@ -55,7 +54,11 @@
   "about": {
     "title": "Sobre mí",
     "lead": "Construyo soluciones de datos e IA de principio a fin: automatización de pipelines, BI, modelos de deep learning y flujos con agentes. Hoy, en Bluetab, an IBM Company; antes, automatización de pruebas en NTT DATA.",
-    "lenses": ["Datos", "IA", "Calidad"],
+    "lenses": [
+      "Datos",
+      "IA",
+      "Calidad"
+    ],
     "lensBody": [
       "ETL, modelos de datos y reporting en GCP.",
       "Agentes con LangGraph y LangChain; deep learning con TensorFlow.",
@@ -80,14 +83,13 @@
     "shipped": "Terminado",
     "inProgress": "En construcción",
     "demo": "Abrir la web",
-    "bench": "Banco de pruebas",
-    "source": "Fuente",
     "tryIt": "Pruébalo",
     "story": "El caso",
     "prev": "Anterior",
     "next": "Siguiente",
     "fundus": "Caso de Test400 en caracteres: el disco en blanco y la copa en naranja, según la segmentación del modelo. vCDR predicho 0,627; real 0,628.",
-    "mockNote": "Contenido provisional."
+    "mockNote": "Contenido provisional.",
+    "highlights": "En cifras"
   },
   "keyboard": {
     "label": "Teclado: atajos del portfolio",
@@ -96,7 +98,8 @@
     "hintHome": "1–5 secciones",
     "hintCase": "← → otros casos",
     "prev": "Caso anterior",
-    "next": "Caso siguiente"
+    "next": "Caso siguiente",
+    "hint": "Teclado"
   },
   "intro": {
     "label": "Carlos Gutiérrez Martín · portfolio",

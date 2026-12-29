@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Carlos Gutiérrez Martín",
-    "description": "Applied AI & Data Engineer in Madrid: medical vision, cited RAG and tools for agents, with their figures and their code."
+    "description": "Applied AI & Data Engineer in Madrid: medical imaging, cited RAG and tools for AI agents."
   },
   "nav": {
     "label": "Sections",
@@ -19,27 +19,26 @@
   "profile": {
     "headline": "Applied AI & Data Engineer",
     "base": "Madrid",
-    "focus": "Medical vision, cited RAG and tools for agents.",
+    "focus": "Python · SQL · TypeScript · LangGraph · GCP · TensorFlow",
     "rows": {
       "profile": "Profile",
       "base": "Based in",
-      "focus": "Focus",
+      "focus": "Stack",
       "contact": "Contact"
     }
   },
   "hero": {
-    "titleA": "AI and data",
-    "titleB": "you can measure.",
-    "body": "Models, pipelines and AI products, from idea to delivery. Where there are figures, they come with their confidence interval.",
+    "titleA": "AI and data,",
+    "titleB": "end to end.",
+    "body": "Medical imaging, cited RAG and tools for AI agents: demos you can try and code you can read.",
     "cta": "See the work"
   },
-  "bench": {
-    "title": "Test bench",
-    "subtitle": "95% CI"
+  "hook": {
+    "title": "Open it yourself",
+    "open": "Open"
   },
   "work": {
     "title": "Selected work",
-    "measure": "Measure",
     "year": "Year",
     "inProgress": "In progress",
     "open": "Open the case"
@@ -55,7 +54,11 @@
   "about": {
     "title": "About",
     "lead": "I build end-to-end data and AI solutions: pipeline automation, BI, deep learning models and agentic workflows. Currently at Bluetab, an IBM Company; before that, QA automation at NTT DATA.",
-    "lenses": ["Data", "AI", "Quality"],
+    "lenses": [
+      "Data",
+      "AI",
+      "Quality"
+    ],
     "lensBody": [
       "ETL, data models and reporting on GCP.",
       "Agents with LangGraph and LangChain; deep learning with TensorFlow.",
@@ -80,14 +83,13 @@
     "shipped": "Shipped",
     "inProgress": "In progress",
     "demo": "Open the web app",
-    "bench": "Test bench",
-    "source": "Source",
     "tryIt": "Try it",
     "story": "The case",
     "prev": "Previous",
     "next": "Next",
     "fundus": "A Test400 case in characters: the disc in white and the cup in orange, as the model segments them. Predicted vCDR 0.627; actual 0.628.",
-    "mockNote": "Placeholder content."
+    "mockNote": "Placeholder content.",
+    "highlights": "At a glance"
   },
   "keyboard": {
     "label": "Keyboard: portfolio shortcuts",
@@ -96,7 +98,8 @@
     "hintHome": "1–5 sections",
     "hintCase": "← → other cases",
     "prev": "Previous case",
-    "next": "Next case"
+    "next": "Next case",
+    "hint": "Keyboard"
   },
   "intro": {
     "label": "Carlos Gutiérrez Martín · portfolio",

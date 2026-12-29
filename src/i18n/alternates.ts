@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { locales, type Locale } from "./config";
+import { defaultLocale, locales, type Locale } from "./config";
 
 // Absolute base URL so hreflang links are valid. Vercel sets VERCEL_PROJECT_PRODUCTION_URL.
 export const siteUrl = new URL(
@@ -17,6 +17,6 @@ export function alternatesFor(locale: Locale, path: string | ((locale: Locale) =
   const at = (l: Locale) => (typeof path === "string" ? `/${l}${path}` : path(l));
   return {
     canonical: at(locale),
-    languages: Object.fromEntries(locales.map((l) => [l, at(l)])),
+    languages: { ...Object.fromEntries(locales.map((l) => [l, at(l)])), "x-default": at(defaultLocale) },
   };
 }

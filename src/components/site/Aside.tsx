@@ -24,7 +24,7 @@ function Frame({ locale, dict, alternate, children, footer }: Base & { children:
           className="eyebrow rounded-key px-2 py-1 transition-colors hover:text-fg"
           aria-label={dict.nav.switchTo}
         >
-          <span className="text-fg">{locale.toUpperCase()}</span> · {dict.nav.switchCode}
+          <span className={locale === "en" ? "text-fg" : ""}>EN</span> · <span className={locale === "es" ? "text-fg" : ""}>ES</span>
         </a>
       </div>
       {children}
@@ -106,7 +106,7 @@ type CaseAsideProps = Base & {
 export function CaseAside({ locale, dict, alternate, title, kicker, rows, footer }: CaseAsideProps) {
   return (
     <Frame locale={locale} dict={dict} alternate={alternate} footer={footer}>
-      <Link href={`${homePath(locale)}#${locale === "es" ? "trabajo" : "work"}`} className="eyebrow mt-10 inline-flex w-fit items-center gap-2 transition-colors hover:text-fg">
+      <Link href={sectionHref(locale, "work")} className="eyebrow mt-10 inline-flex w-fit items-center gap-2 transition-colors hover:text-fg">
         <span aria-hidden>←</span> {dict.case.back}
       </Link>
       {kicker && <p className="eyebrow mt-8">{kicker}</p>}

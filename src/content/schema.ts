@@ -9,61 +9,18 @@ const yearMonth = z.preprocess(
 
 const image = z.object({ src: z.string().startsWith("/"), alt: z.string().min(1), width: z.number().int(), height: z.number().int() });
 
-// A scale for a meter. Ticks default to both ends.
-const scale = z.object({ min: z.number(), max: z.number(), ticks: z.array(z.number()).optional() });
-const interval = z.tuple([z.number(), z.number()]);
-
-// Either a number on a real scale (with its 95 % interval) or a plain fact when there is nothing to measure.
-const measure = z
-  .object({
-    label: z.string().optional(),
-    value: z.number().optional(),
-    digits: z.number().int().min(0).max(4).default(2),
-    text: z.string().optional(),
-    context: z.string().min(1),
-    scale: scale.optional(),
-    ci: interval.optional(),
-    note: z.string().optional(),
-    // Shown in the "Banco de pruebas" panel at the top of the home page.
-    hero: z.boolean().default(false),
-  })
-  .refine((m) => m.value !== undefined || m.text, "Set value or text");
-
-const tile = z
-  .object({
-    label: z.string().min(1),
-    value: z.number().optional(),
-    digits: z.number().int().min(0).max(4).default(3),
-    text: z.string().optional(),
-    detail: z.string().optional(),
-    scale: scale.optional(),
-    ci: interval.optional(),
-  })
-  .refine((t) => t.value !== undefined || t.text, "Set value or text");
-
-const bench = z.object({
-  note: z.string().min(1),
-  tiles: z.array(tile).min(1),
-  compare: z
-    .object({
-      title: z.string().min(1),
-      columns: z.array(z.string()).min(2),
-      rows: z.array(z.array(z.string())).min(1),
-      source: z.object({ label: z.string(), url: z.url() }),
-    })
-    .optional(),
-  headroom: z
-    .object({
-      title: z.string().min(1),
-      text: z.string().min(1),
-      scale,
-      value: z.number(),
-      valueLabel: z.string(),
-      target: z.number(),
-      targetLabel: z.string(),
-    })
-    .optional(),
+// What a visitor can open, try or check, in two or three words ("Demo", "Open source"), with
+// one line of context and, when there is one, where it leads ("#try" is the demo on the case page).
+const proof = z.object({
+  value: z.string().min(1),
+  context: z.string().min(1),
+  href: z.union([z.url(), z.string().startsWith("#")]).optional(),
+  // Shown in the strip under the hero on the home page.
+  hook: z.boolean().default(false),
 });
+
+// A few figures for the top of the case page. Only figures worth showing.
+const highlight = z.object({ value: z.string().min(1), label: z.string().min(1) });
 
 const base = z.object({
   title: z.string().min(1),
@@ -99,10 +56,8 @@ export const projectSchema = base.extend({
   cover: image.optional(),
   // Without a cover, the panel shows this short line in large type instead.
   glance: z.string().optional(),
-  // The one figure (or fact) that sums the project up in lists.
-  measure: measure.optional(),
-  // The test bench on the case page: figures, comparison and where the headroom is.
-  bench: bench.optional(),
+  proof: proof.optional(),
+  highlights: z.array(highlight).max(4).default([]),
 });
 
 export const experienceSchema = base.extend({

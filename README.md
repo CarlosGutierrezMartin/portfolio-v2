@@ -1,6 +1,6 @@
 # Portfolio · Carlos Gutiérrez Martín
 
-Applied AI & Data Engineer. Un portfolio de lectura rápida: quién soy en una columna fija, el trabajo en paneles y, en cada caso, un banco de pruebas con las cifras en su escala real y su intervalo de confianza.
+Applied AI & Data Engineer. Un portfolio de lectura rápida: quién soy en una columna fija, lo que se puede abrir y probar, y el trabajo en paneles. Se abre en inglés y se puede cambiar a español.
 
 ## Stack
 
@@ -16,7 +16,7 @@ Applied AI & Data Engineer. Un portfolio de lectura rápida: quién soy en una c
 | Teclado de abajo (acerca el ratón) o teclas `1`–`5` | Trabajo, Trayectoria, Formación, Sobre mí y Contacto |
 | `Esc` | Vuelve al inicio |
 | `←` `→` dentro de un caso | Caso anterior y siguiente |
-| ES · EN arriba a la izquierda | Cambia de idioma sin perder la página |
+| EN · ES arriba a la izquierda | Cambia de idioma sin perder la página |
 
 La primera visita a la portada, en una pantalla grande, empieza en un escritorio: el monitor carga el monograma en ASCII y la cámara entra en la pantalla. Se ve una vez por pestaña, cualquier tecla o clic la salta y con «reducir movimiento» no aparece. En móvil el teclado es una barra con las cinco secciones.
 
@@ -26,7 +26,7 @@ Los casos viven en `/es/trabajo/<slug>` y `/en/work/<slug>`.
 
 ```
 content/
-  projects/     Casos: ficha, medida de la portada (measure) y banco de pruebas (bench)
+  projects/     Casos: ficha, gancho de la portada (proof) y cifras (highlights)
   experience/   Trayectoria
   education/    Formación
 ```
@@ -48,12 +48,12 @@ Cada entrada existe en `es` y `en`. `src/content/schema.ts` valida el frontmatte
 ```
 src/
   app/[lang]/              Portada y casos por idioma (es, en)
-  components/site/         Columna fija, paneles, medidores, teclado, intro y fondo de ojo en ASCII
+  components/site/         Columna fija, paneles, teclado, intro y fondo de ojo en ASCII
   components/prototypes/   Demos usables, cada una en su propio chunk
   content/                 Esquemas, cargador y render de MDX
-  i18n/                    Idiomas, diccionarios y negociación por Accept-Language
-  lib/                     Formato de cifras y fechas, rutas, contacto
-  proxy.ts                 Redirige "/" al idioma del visitante
+  i18n/                    Idiomas (inglés por defecto) y diccionarios
+  lib/                     Formato de fechas, rutas, contacto
+  proxy.ts                 Redirige las rutas sin idioma a /en
 ```
 
 Diseño: [DESIGN.md](DESIGN.md).

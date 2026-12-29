@@ -57,8 +57,8 @@
 }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   :root {
-    /* Only the keyboard's tab rests in this band. */
-    --band: 22px;
+    /* The keyboard rests in this band with the names of its keys in view. */
+    --band: 58px;
   }
 }
 
@@ -322,6 +322,40 @@
     color: color-mix(in oklab, var(--on-signal) 72%, var(--signal));
   }
 
+  /* On the orange contact panel, rows turn ink. */
+  .hover-row-ink {
+    transition:
+      background-color var(--duration-fast) var(--ease-press),
+      color var(--duration-fast) var(--ease-press);
+  }
+  .hover-row-ink:hover,
+  .hover-row-ink:focus-visible {
+    background: var(--on-signal);
+    color: var(--signal);
+  }
+  .hover-row-ink:focus-visible {
+    outline-color: var(--on-signal);
+  }
+
+  /* The keycap next to each section heading: the same key as on the keyboard. */
+  .keycap {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--r-key);
+    background: #1a1a1d;
+    border: 1px solid #2a2a30;
+    box-shadow:
+      0 3px 0 #050506,
+      inset 0 1px 0 rgb(255 255 255 / 0.06);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--fg);
+    translate: 0 -3px;
+  }
+
   /* Long text of a case study. */
   .prose {
     max-width: 68ch;
@@ -500,6 +534,9 @@
   .kb[data-raised] {
     translate: -50% 0;
   }
+  .kb-screen > div:first-child {
+    color: var(--fg);
+  }
   .kb-tab {
     display: block;
     position: absolute;
@@ -558,6 +595,7 @@
     width: 96px;
     height: 52px;
     padding: 6px 9px;
+    flex-direction: column-reverse;
   }
   .kb-key[data-desk] {
     display: flex;

@@ -63,6 +63,25 @@ export function Keyboard({ locale, copy, projects }: Props) {
     };
   }, [onHome, locale]);
 
+  // Once per visit the keyboard rises for a moment to say it is there (after the intro, if any).
+  useEffect(() => {
+    if (sessionStorage.getItem("cg-kb-hello")) return;
+    let up = 0;
+    let down = 0;
+    const wait = window.setInterval(() => {
+      if (document.documentElement.classList.contains("intro")) return;
+      window.clearInterval(wait);
+      sessionStorage.setItem("cg-kb-hello", "1");
+      up = window.setTimeout(() => setRaised(true), 500);
+      down = window.setTimeout(() => setRaised(false), 2300);
+    }, 200);
+    return () => {
+      window.clearInterval(wait);
+      window.clearTimeout(up);
+      window.clearTimeout(down);
+    };
+  }, []);
+
   useEffect(() => {
     const flash = (key: string) => {
       setPressed(key);

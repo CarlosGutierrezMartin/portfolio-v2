@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { HomeAside } from "@/components/site/Aside";
-import { About, BenchCards, Contact, Education, Footer, Hero, Journey, WorkGrid } from "@/components/site/Home";
+import { About, Contact, Education, Footer, Hero, Hook, Journey, WorkGrid } from "@/components/site/Home";
 import { alternatesFor } from "@/i18n/alternates";
 import { getDictionary, getLocale } from "@/i18n/get-dictionary";
 import { homePath } from "@/lib/routes";
@@ -23,7 +23,7 @@ export default async function Home() {
         </aside>
         <main id="main" className="shell-main">
           <Hero locale={locale} dict={dict} />
-          <BenchCards projects={projects} locale={locale} dict={dict} />
+          <Hook projects={projects} locale={locale} dict={dict} />
           <WorkGrid projects={projects} locale={locale} dict={dict} />
           <Journey jobs={jobs} locale={locale} dict={dict} />
           <Education studies={studies} locale={locale} dict={dict} />
