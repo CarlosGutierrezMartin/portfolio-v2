@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Carlos Gutiérrez Martín",
-    "description": "Applied AI & Data Engineer en Madrid: visión médica, RAG con citas y herramientas para agentes de IA."
+    "description": "Applied AI & Data Engineer en Madrid: pipelines de datos, deep learning y sistemas multiagente."
   },
   "nav": {
     "label": "Secciones",
@@ -30,7 +30,7 @@
   "hero": {
     "titleA": "IA y datos,",
     "titleB": "de principio a fin.",
-    "body": "Visión médica, RAG con citas y herramientas para agentes de IA: demos que se pueden probar y código que se puede leer.",
+    "body": "Diseño pipelines de datos, modelos de deep learning y sistemas multiagente, y los llevo hasta un producto que funciona.",
     "cta": "Ver el trabajo"
   },
   "hook": {

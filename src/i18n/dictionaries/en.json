@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Carlos Gutiérrez Martín",
-    "description": "Applied AI & Data Engineer in Madrid: medical imaging, cited RAG and tools for AI agents."
+    "description": "Applied AI & Data Engineer in Madrid: data pipelines, deep learning and multi-agent systems."
   },
   "nav": {
     "label": "Sections",
@@ -30,7 +30,7 @@
   "hero": {
     "titleA": "AI and data,",
     "titleB": "end to end.",
-    "body": "Medical imaging, cited RAG and tools for AI agents: demos you can try and code you can read.",
+    "body": "I design data pipelines, deep learning models and multi-agent systems, and take them all the way to a working product.",
     "cta": "See the work"
   },
   "hook": {
