@@ -9,7 +9,7 @@ Principios
 
 Composición
 - Escritorio: columna fija a la izquierda (quién, qué, dónde, en filas de ficha técnica con línea fina, y el índice 1–5) y paneles a la derecha.
-- Portada: hero con las curvas de nivel en su propia banda y, debajo, el gancho: cuatro paneles con lo que se puede abrir (la demo de GlaucoSeg, los 10.781 resultados de COA, Referer en vivo y HAT en código abierto). Después el trabajo en paneles (el primero a todo el ancho).
+- Portada: hero con las curvas de nivel en su propia banda y, debajo, el gancho: tres paneles con lo que se puede abrir (la demo de GlaucoSeg, los 10.781 resultados de COA y HAT en código abierto). Después el trabajo en paneles (el primero a todo el ancho).
 - Secciones diferenciadas: cada una abre con su número en una tecla y un título grande. Trayectoria es una línea de tiempo en un solo panel; formación, una tabla; sobre mí, un panel claro (papel); contacto, un panel naranja con texto oscuro.
 - Caso: la columna fija lleva el título y la ficha; a la derecha, la imagen o el fondo de ojo en ASCII, las cifras («En cifras», solo las que son un punto fuerte), el prototipo y el caso escrito.
 - Móvil: una sola columna; el teclado pasa a barra de cinco teclas.

@@ -36,12 +36,12 @@ export function Hero({ locale, dict }: WithCopy) {
   );
 }
 
-// What can be opened right now: a demo, a live app, an open repository, the data behind a project.
+// What can be opened right now: a demo, an open repository, the data behind a project.
 export function Hook({ projects, locale, dict }: WithCopy & { projects: Project[] }) {
   const items = projects.filter((p) => p.data.proof?.hook);
   if (items.length === 0) return null;
   return (
-    <section aria-label={dict.hook.title} className="grid gap-[var(--gap)] sm:grid-cols-2 xl:grid-cols-4">
+    <section aria-label={dict.hook.title} className={`grid gap-[var(--gap)] sm:grid-cols-2 ${items.length % 3 === 0 ? "xl:grid-cols-3" : "xl:grid-cols-4"}`}>
       {items.map((project) => {
         const proof = project.data.proof!;
         const external = proof.href?.startsWith("http");
